@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Para Thaylane 💙</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.container{
+  max-width:750px;
+  margin:auto;
+  margin-top:50px;
+  background: rgba(255,255,255,0.08);
+  padding:40px;
+  border-radius:25px;
+  backdrop-filter: blur(15px);
+  box-shadow:0 0 30px rgba(0,0,0,0.6);
+  line-height: 1.9;
+  letter-spacing: 0.6px;
+  font-size:18px;
+}
+
+p{
+  margin-bottom:25px;
+  text-align: justify;
+}
+
+button{
+  padding:12px 22px;
+  margin:10px;
+  border:none;
+  border-radius:15px;
+  background: linear-gradient(45deg,#00b4db,#0083b0);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+input{
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  outline:none;
+  width:200px;
+  text-align:center;
+}
+
+img{
+  border-radius:20px;
+  margin-bottom:15px;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+.heart,.petal{
+  position:fixed;
+  top:-10px;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{ transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="login">
+<h2>Digite a senha 💙</h2>
+<h2>Voce Nunca vai saber a senha😜</h2>
+<h2>pergunte para quem enviou isso pra voce bobinha</h2>
+<input type="password" id="senha">
+<br><br>
+<button onclick="verificar()">Entrar</button>
+</div>
+
+<div id="intro" style="display:none;">
+<p id="textoIntro"></p>
+<button onclick="mostrarFotos()">Continuar 💙</button>
+</div>
+
+<div id="fotos" style="display:none;">
+<img id="img" src="" width="320"><br>
+<p id="frase"></p>
+<button onclick="proxima()">Próximo</button>
+</div>
+
+<div id="declaracao" style="display:none;">
+<p id="textoDeclaracao"></p>
+
+<h3>💙 Você aceita isso comigo? 💙</h3>
+<button onclick="aceitou()">SIM 💙</button>
+
+<div id="secretoArea" style="display:none;">
+<button onclick="abrirSecreto()">secreto 👀</button>
+</div>
+
+</div>
+
+</div>
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// TEXTO NORMAL (SEM REPETIÇÃO)
+let textoGigante = `
+Thaylane,
+
+Às vezes eu paro e penso em você, e tudo ao meu redor parece ganhar outra cor, um azul profundo, sereno, como aquele que me lembra você. É como se só de imaginar o seu sorriso, o mundo inteiro ficasse mais leve, e até os dias mais cinzentos ganhassem um brilho suave, delicado, que só você sabe trazer. Eu nunca pensei que alguém pudesse transformar coisas simples em momentos inesquecíveis, mas você faz isso sem esforço, só sendo você mesma.
+
+Quando penso no seu anime favorito, Horimiya, vejo como você se encanta com as pequenas coisas, com os detalhes que muitas pessoas não percebem. E é exatamente assim que eu vejo você: cheia de detalhes que fazem toda a diferença, cada gesto seu é uma história, cada sorriso seu é um capítulo que eu quero guardar para sempre. Eu queria poder congelar cada momento que passamos juntos e reviver repetidamente, porque estar perto de você é como assistir à minha cena favorita de anime: cheia de emoções, com um coração acelerado, mas com aquela sensação boa, de que tudo está exatamente no lugar certo.
+
+E a música… ah, Best Part. Toda vez que escuto, é impossível não pensar em você. Cada nota parece sussurrar o que meu coração sente, cada letra se encaixa perfeitamente nos momentos que eu imagino ao seu lado. Eu penso em nós dois caminhando juntos, rindo, trocando olhares, deixando a melodia nos guiar, como se a música fosse só nossa, e ninguém mais no mundo pudesse ouvir o que ela realmente significa. Eu quero que cada acorde dessa música seja lembrança nossa, e que ela nos acompanhe nos dias bons e nos dias difíceis, lembrando que mesmo quando tudo parece complicado, há algo puro e bonito que nos conecta: o nosso carinho.
+
+Thaylane, estar perto de você é sentir que cada instante vale a pena, que cada pequeno detalhe se torna grande, porque você tem a capacidade de transformar o simples em especial. Eu amo a forma como você é, como você pensa, como você se importa, e até como você me faz querer ser melhor, mesmo sem perceber. É incrível como alguém pode ser tão leve e, ao mesmo tempo, tão essencial. Eu queria poder te mostrar, em cada dia, em cada mensagem, em cada olhar, que você é única, e que nada nesse mundo poderia se comparar ao que sinto por você.
+
+Eu sonho com momentos intermináveis ao seu lado: caminhadas em que falamos de tudo e de nada, tardes em que assistimos Horimiya juntos, noites em que a música toca baixinho e parece que o mundo inteiro desaparece, sobrando apenas nós dois. Eu quero poder te abraçar nos dias bons, nos dias ruins, e mesmo nos momentos silenciosos, fazer você sentir que nunca está sozinha. Porque você não está. Nunca estará. Eu estarei aqui, sempre, de todas as formas que eu puder, te amando, te admirando, te cuidando.
+
+Thaylane, o amor que sinto por você não cabe em palavras, mas ainda assim eu tento escrevê-las, porque quero que você saiba. Quero que saiba que cada pensamento meu começa e termina com você, que cada sonho meu tem você como protagonista, e que cada batida do meu coração parece ter aprendido o ritmo perfeito quando penso em você. Eu te admiro, te quero bem, te amo de uma forma que é intensa e calma ao mesmo tempo, como se cada sentimento fosse uma onda suave que nunca acaba, apenas cresce e se renova a cada dia.
+
+Eu não sei como será o futuro, mas sei que quero você nele. Quero rir com você, chorar com você, sonhar com você. Quero criar memórias que fiquem gravadas para sempre, como se cada momento fosse um episódio perfeito de um anime que nunca termina, onde a nossa história é a mais bonita de todas. Quero que cada dia seja azul, como seu olhar, como o seu jeito, e que a cada instante você sinta que é amada, valorizada, e mais importante do que qualquer coisa nesse mundo.
+
+Thaylane, você é minha inspiração, meu refúgio e meu lugar seguro. Eu te amo de todas as maneiras possíveis e mesmo assim sei que não é suficiente para descrever o que sinto. Mas não importa, porque sei que você sente também, em cada sorriso, em cada gesto, em cada palavra que compartilhamos. E eu prometo continuar amando você, cuidando de você e fazendo de cada dia um capítulo especial da nossa história, sempre com a mesma intensidade, a mesma dedicação, e com todo o azul do meu coração reservado só para você.
+`;
+
+let textoFinal = `
+Thaylane,
+
+Desde que você entrou na minha vida, tudo ganhou uma cor especial, um azul profundo e sereno que só você sabe trazer. Cada sorriso seu ilumina meu mundo de uma forma que nenhuma palavra consegue descrever.
+
+Eu quero que saiba que cada instante ao seu lado é precioso. Quando penso em você, sinto meu coração bater mais forte, e cada lembrança sua se torna um tesouro que guardo comigo para sempre.
+
+Seu anime favorito, Horimiya, me lembra como você valoriza as pequenas coisas e como a doçura pode estar nos detalhes mais simples. E é exatamente assim que vejo você: única, delicada e capaz de transformar tudo ao redor.
+
+Quando ouço Best Part, não consigo evitar pensar em nós dois. Cada nota parece contar a nossa história, cada acorde ressoa como um sussurro do seu coração para o meu, lembrando-me do quanto somos especiais juntos.
+
+Eu te admiro, Thaylane, mais do que posso expressar. Te admiro pelo jeito que você sorri, pela forma como ilumina qualquer ambiente, e pela maneira como faz com que os dias difíceis se tornem mais leves só por existir.
+
+Eu quero estar com você nos dias de sol e nos dias de chuva, nos momentos tranquilos e nos mais intensos. Quero compartilhar risadas, sonhos, músicas e silêncios que só nós entendemos.
+
+Estar ao seu lado é como assistir ao meu episódio favorito de anime: emoção, surpresa, alegria e aquela sensação de que tudo está exatamente no lugar certo. Cada gesto seu, cada olhar, cada palavra, se torna uma lembrança que eu quero guardar para sempre.
+
+Thaylane, eu te amo de uma forma intensa e calma ao mesmo tempo, de um jeito que cresce a cada dia, a cada pensamento e a cada momento que compartilhamos. Você é minha inspiração, meu refúgio, meu porto seguro.
+
+Eu te admiro, te respeito e quero que saiba que sempre farei o possível para te ver feliz. Porque amar você é mais do que sentir; é agir, proteger, apoiar e sonhar junto.
+
+Não há palavras suficientes para descrever o quanto você é importante para mim. Mas quero que sinta, a cada linha, a verdade do meu coração: você é essencial, única e insubstituível.
+
+Quero construir memórias com você, viver aventuras, assistir Horimiya juntos, ouvir Best Part em silêncio, e fazer de cada instante um capítulo da nossa história. Uma história que é só nossa, cheia de amor, carinho e sonhos compartilhados.
+
+Thaylane, você é meu tudo, meu presente e meu futuro. Eu te amo com toda a força do meu coração, e prometo continuar amando, cuidando e celebrando cada momento que passamos juntos, hoje e sempre.
+`;
+
+// DIGITANDO
+function escreverTexto(el, texto, vel){
+  el.innerHTML = "";
+  let i = 0;
+
+  function digitar(){
+    if(i < texto.length){
+      el.innerHTML += texto.charAt(i);
+      i++;
+      setTimeout(digitar, vel);
+    }
+  }
+  digitar();
+}
+
+// LOGIN
+function verificar(){
+  let s = document.getElementById("senha").value;
+
+  if(s === "voce"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("intro").style.display="block";
+
+    document.getElementById("musica").play();
+
+    escreverTexto(document.getElementById("textoIntro"), textoGigante, 5);
+
+  } else {
+    alert("Voce nao sabe a senha😜");
+  }
+}
+
+// GARANTE MUSICA
+document.addEventListener("click", ()=>{
+  document.getElementById("musica").play();
+});
+
+// FOTOS
+let imagens = ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg"];
+let frases = [
+"Você é como música pra mim 💙",
+"Seu sorriso é perfeito ✨",
+"Você é especial 🌸",
+"Eu só quero você 💖"
+];
+
+let i=0;
+
+function mostrarFotos(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("fotos").style.display="block";
+  atualizar();
+}
+
+function atualizar(){
+  document.getElementById("img").src=imagens[i];
+  document.getElementById("frase").innerText=frases[i];
+}
+
+function proxima(){
+  i++;
+  if(i<4){
+    atualizar();
+  } else {
+    document.getElementById("fotos").style.display="none";
+    document.getElementById("declaracao").style.display="block";
+    escreverTexto(document.getElementById("textoDeclaracao"), textoFinal, 15);
+  }
+}
+
+// BOTÃO
+function aceitou(){
+  document.getElementById("secretoArea").style.display="block";
+}
+
+// NOVA ABA
+function abrirSecreto(){
+  let novaAba = window.open("", "_blank");
+
+  novaAba.document.write(`
+  <html>
+  <body style="background:#0f2027;color:white;text-align:center;margin-top:100px;">
+  <h2> podemos tentar outra vez? 💙</h2>
+
+  <button onclick="resposta('SIM')">SIM 💙</button>
+  <button onclick="resposta('NAO')">NÃO 💔</button>
+
+  <script>
+    function resposta(r){
+      if(r==='SIM'){
+        document.body.innerHTML="<h2>💙 estou grato por ter voce de volta, Ficarei feliz se voce mandasse um te amo para mim so de começo 😳💗</h2>";
+      }else{
+        document.body.innerHTML="<h2>💔 Pelo menos valeu atentativa, Mesmo assim te amo 💙</h2>";
+      }
+    }
+  <\/script>
+
+  </body>
+  </html>
+  `);
+}
+
+// EFEITOS
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},300);
+
+setInterval(()=>{
+  let p=document.createElement("div");
+  p.className="petal";
+  p.innerText="🌸";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),8000);
+},500);
+
+</script>
+
+</body>
+</html>
